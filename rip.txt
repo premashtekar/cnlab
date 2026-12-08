@@ -1,0 +1,62 @@
+
+enable
+configure terminal
+
+hostname R1
+
+! Configure LAN interface
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+! Configure connection to R2
+interface gigabitEthernet 0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+exit
+
+! Configure RIP version 2
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+exit
+
+end
+
+
+---------------
+
+enable
+configure terminal
+
+hostname R2
+
+! Configure LAN interface
+interface gigabitEthernet 0/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+! Configure connection to R1
+interface gigabitEthernet 0/1
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+
+! Configure RIP version 2
+router rip
+version 2
+no auto-summary
+network 192.168.2.0
+network 10.0.0.0
+exit
+
+end
+
+
+show ip interface brief
+show ip protocols
+show ip route
